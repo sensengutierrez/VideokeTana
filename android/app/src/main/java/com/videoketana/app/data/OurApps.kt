@@ -22,7 +22,7 @@ object OurApps {
     private val logos = HashMap<String, ImageBitmap>()
 
     suspend fun list(): List<App> = cache ?: withContext(Dispatchers.IO) {
-        val req = Request.Builder().url(Supa.SITE + "store/apps.json?t=" + System.currentTimeMillis() / 3_600_000).build()
+        val req = Request.Builder().url(Config.SITE + "store/apps.json?t=" + System.currentTimeMillis() / 3_600_000).build()
         val j = Supa.http.newCall(req).execute().use { r -> if (!r.isSuccessful) throw RuntimeException("HTTP ${r.code}"); JSONObject(r.body!!.string()) }
         val a = j.optJSONArray("apps") ?: JSONArray()
         val en = Prefs.lang == "en"
@@ -39,7 +39,7 @@ object OurApps {
 
     suspend fun logo(file: String): ImageBitmap? = logos[file] ?: withContext(Dispatchers.IO) {
         try {
-            Supa.http.newCall(Request.Builder().url(Supa.SITE + "store/" + file).build()).execute().use { r ->
+            Supa.http.newCall(Request.Builder().url(Config.SITE + "store/" + file).build()).execute().use { r ->
                 if (!r.isSuccessful) null else BitmapFactory.decodeStream(r.body!!.byteStream())?.asImageBitmap()?.also { logos[file] = it }
             }
         } catch (e: Exception) { null }
