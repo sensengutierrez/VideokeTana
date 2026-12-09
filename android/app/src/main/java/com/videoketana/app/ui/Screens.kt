@@ -521,6 +521,7 @@ fun SettingsScreen(go: (Screen) -> Unit) {
                     })
                 }
             }
+            Group(tr("Iba pang apps namin", "Our other apps")) { OurAppsList() }
         }
     }
 }
@@ -792,5 +793,58 @@ fun HueBar(current: Long, onPick: (Long) -> Unit) {
         val frac = hsv[0] / 360f
         Box(Modifier.fillMaxHeight().width(6.dp).offset(x = with(androidx.compose.ui.platform.LocalDensity.current) { (w * frac).toDp() - 3.dp })
             .clip(RoundedCornerShape(50)).background(androidx.compose.ui.graphics.Color.White))
+    }
+}
+
+
+/** Pinakababa ng Settings: iba pang apps namin na nasa GitHub, may logo at direktang download. */
+@Composable
+private fun OurAppsList() {
+    val c = vk
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var apps by remember { mutableStateOf<List<com.videoketana.app.data.OurApps.App>?>(null) }
+    var err by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) { try { apps = com.videoketana.app.data.OurApps.list() } catch (e: Exception) { err = true } }
+    fun open(url: String) { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) } catch (e: Exception) { } }
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+        when {
+            err -> Text(tr("Hindi makuha ang listahan. May internet ba?", "Could not load the list. Is there internet?"), color = c.muted, fontSize = 13.sp)
+            apps == null -> Text(tr("Kinukuha…", "Loading…"), color = c.muted, fontSize = 13.sp)
+        }
+        apps?.forEach { a ->
+            var logo by remember(a.logo) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+            LaunchedEffect(a.logo) { logo = com.videoketana.app.data.OurApps.logo(a.logo) }
+            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(c.surface2), contentAlignment = Alignment.Center) {
+                    logo?.let { androidx.compose.foundation.Image(it, a.name, Modifier.fillMaxSize()) }
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(a.name, color = c.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(a.desc, color = c.muted, fontSize = 13.sp, maxLines = 2)
+                    Spacer(Modifier.height(6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (a.soon) Text(tr("Malapit na", "Coming soon"), color = c.muted, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.clip(RoundedCornerShape(50)).background(c.surface2).padding(horizontal = 10.dp, vertical = 6.dp))
+                        a.downloads.forEach { d ->
+                            val key = a.id + d.label
+                            Row(Modifier.clip(RoundedCornerShape(50)).background(if (d.label == "Android") c.accent else c.surface2)
+                                .clickable {
+                                    if (busy.isNotEmpty()) return@clickable
+                                    busy = key
+                                    scope.launch { val u = com.videoketana.app.data.OurApps.downloadUrl(a, d); busy = ""; open(u) }
+                                }.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(if (busy == key) tr("Hinahanap…", "Finding…") else "⬇ " + d.label,
+                                    color = if (d.label == "Android") c.accentInk else c.text, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        if (a.web.isNotEmpty()) Text("Web", color = c.text, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.clip(RoundedCornerShape(50)).background(c.surface2).clickable { open(a.web) }.padding(horizontal = 12.dp, vertical = 6.dp))
+                    }
+                }
+            }
+        }
     }
 }

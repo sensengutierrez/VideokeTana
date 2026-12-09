@@ -199,3 +199,14 @@ html[data-numfont="neon"] { --font-dot: "Tilt Neon", "Bricolage Grotesque", syst
 html[data-numfont="neon"] .clock, html[data-numfont="neon"] [class*="lcd"], html[data-numfont="neon"] .dot { font-weight: 400 !important; text-shadow: 0 0 6px currentColor, 0 0 18px currentColor, 0 0 36px currentColor; }
 html[data-numfont="serif"] { --font-dot: "DM Serif Display", Georgia, serif; }
 html[data-numfont="mono"] { --font-dot: "JetBrains Mono", ui-monospace, monospace; }
+/* Settings: iba pang apps namin */
+.oa-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; }
+.oa-row + .oa-row { border-top: 1px solid var(--line); }
+.oa-logo { width: 52px; height: 52px; border-radius: 14px; flex: none; background: var(--surface-2, rgba(255,255,255,.06)); object-fit: cover; }
+.oa-txt { min-width: 0; flex: 1; }
+.oa-txt b { display: block; }
+.oa-txt small { display: block; color: var(--muted); margin-top: 2px; }
+.oa-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.oa-chip { font: inherit; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; text-decoration: none; }
+.oa-chip.pri { background: var(--accent); color: var(--accent-ink, #062320); border-color: var(--accent); }
+.oa-msg { padding: 12px 14px; color: var(--muted); margin: 0; }

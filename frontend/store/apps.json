@@ -1,0 +1,49 @@
+{
+  "note": "Iba pang apps namin (lumalabas sa pinakababa ng Settings ng web at app). Para magdagdag: bagong entry + logo sa frontend/store/. Ang download ay hinahanap sa GitHub Releases ng repo: ang unang release na may 'asset' (eksaktong pangalan) o 'suffix'.",
+  "apps": [
+    {
+      "id": "tigomenote", "name": "TigoMeNote", "logo": "tigomenote.png", "repo": "sensengutierrez/TigoMeNote",
+      "desc": "Daily notes, photos at videos. Private sa device mo.",
+      "desc_en": "Daily notes, photos and videos. Private to your device.",
+      "downloads": [ { "label": "Android", "asset": "TigoMeNote.apk" } ],
+      "web": "https://tigomenote.com/"
+    },
+    {
+      "id": "linis-cleaner", "name": "Linis Cleaner", "logo": "linis-cleaner.png", "repo": "sensengutierrez/linis-cleaner",
+      "desc": "Linisin ang storage at ayusin ang files ng phone.",
+      "desc_en": "Storage cleaner and file organizer for Android.",
+      "downloads": [ { "label": "Android", "asset": "linis-cleaner.apk" } ]
+    },
+    {
+      "id": "tindahan-pos", "name": "POS para sa tindahan", "name_en": "Store POS", "logo": "tindahan-pos.png", "repo": "sensengutierrez/tindahan-pos",
+      "desc": "Simpleng POS para sa sari-sari store. Walang ads, gumagana offline.",
+      "desc_en": "Simple point of sale for small stores. No ads, works offline.",
+      "downloads": [ { "label": "Android", "asset": "POS.apk" } ],
+      "web": "https://sensengutierrez.github.io/tindahan-pos/"
+    },
+    {
+      "id": "tanaw-pc", "name": "TanawPC", "logo": "tanaw-pc.png", "repo": "sensengutierrez/tanaw-pc",
+      "desc": "Tingnan at pakinggan ang screen ng PC mula sa phone.",
+      "desc_en": "See and hear your PC's screen from your phone.",
+      "downloads": [ { "label": "Android", "asset": "TanawPC.apk" }, { "label": "Windows", "asset": "TanawPC.exe" } ]
+    },
+    {
+      "id": "game-booster", "name": "Game Booster", "logo": "game-booster.png", "repo": "sensengutierrez/game-booster",
+      "desc": "Pabilisin ang lumang PC habang naglalaro.",
+      "desc_en": "Speeds up older PCs while gaming.",
+      "downloads": [ { "label": "Windows", "suffix": "-win-x64.zip" } ]
+    },
+    {
+      "id": "agent-editor", "name": "Agent Editor", "logo": "agent-editor.png", "repo": "sensengutierrez/tiktok-ig-video-agent",
+      "desc": "AI video editor para sa TikTok at Reels.",
+      "desc_en": "AI video editor for TikTok and Reels.",
+      "downloads": [ { "label": "Android", "asset": "agent-editor.apk" } ]
+    },
+    {
+      "id": "bluetimpla", "name": "BlueTimpla", "logo": "generic-bluetooth.png", "repo": "sensengutierrez/Generic-Bluetooth-device-",
+      "desc": "Connect, timpla ng tunog at analyse ng Bluetooth device.",
+      "desc_en": "Connect, tune the sound of and analyse Bluetooth devices.",
+      "downloads": [], "soon": true
+    }
+  ]
+}
